@@ -1,162 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiji Campus Bus & Weather Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiji Campus Bus & Weather Dashboard - Nadi</title>
 
-<style>
-    /* ==========================
-       General Page Styling
-       ========================== */
-    body {
-        font-family: Arial, sans-serif;
-        background: linear-gradient(to bottom right, #4facfe, #00c6fb);
-        margin: 0;
-        padding: 20px;
-        color: #333;
-    }
+    <style>
+        /* ----------------------------------
+           General Page Styling
+        ----------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .container {
-        max-width: 700px;
-        margin: auto;
-        background: #ffffff;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            padding: 30px;
+        }
 
-    h1 {
-        text-align: center;
-        color: #0077b6;
-    }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
 
-    .card {
-        background: #f4f9ff;
-        padding: 15px;
-        margin-top: 20px;
-        border-radius: 10px;
-        border-left: 5px solid #0077b6;
-    }
+        h1 {
+            text-align: center;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
 
-    label {
-        font-weight: bold;
-    }
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 6px solid #0066cc;
+            border-radius: 10px;
+        }
 
-    input {
-        width: 100%;
-        padding: 10px;
-        margin-top: 8px;
-        margin-bottom: 12px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 16px;
-    }
+        h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
 
-    button {
-        background: #0077b6;
-        color: white;
-        border: none;
-        padding: 10px 18px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 16px;
-    }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
 
-    button:hover {
-        background: #005f87;
-    }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
 
-    #result {
-        margin-top: 15px;
-        font-weight: bold;
-        color: #023e8a;
-    }
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
 
-    .weather {
-        line-height: 1.8;
-    }
-</style>
+        button:hover {
+            background: #004f9f;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+        }
+
+        .weather-details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .weather-icon {
+            font-size: 50px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>🚌 Fiji Campus Bus & Weather Dashboard</h1>
+        <h1>🚌 Fiji Campus Bus & Weather Dashboard - Nadi</h1>
 
-    <!-- Bus Budget Calculator Section -->
-    <div class="card">
-        <h2>Bus Fare Calculator</h2>
+        <!-- ==========================================
+             BUS BUDGET CALCULATOR SECTION
+             Assumes each bus ride costs FJD 1.50
+        =========================================== -->
+        <div class="card">
 
-        <label for="budget">
-            Enter your bus budget (FJ$):
-        </label>
+            <h2>Bus Fare Calculator</h2>
 
-        <input
-            type="number"
-            id="budget"
-            min="0"
-            step="0.01"
-            placeholder="Example: 20"
-        >
+            <label for="budget">
+                Enter Your Bus Budget (FJD):
+            </label>
 
-        <button onclick="calculateRides()">
-            Calculate Rides
-        </button>
+            <input
+                type="number"
+                id="budget"
+                placeholder="Example: 20"
+                min="0"
+                step="0.01"
+            >
 
-        <!-- Calculation result will appear here -->
-        <div id="result"></div>
+            <button onclick="calculateRides()">
+                Calculate Rides
+            </button>
+
+            <!-- Result will appear here -->
+            <div id="result"></div>
+
+        </div>
+
+        <!-- ==========================================
+             WEATHER FORECAST SECTION - NADI
+        =========================================== -->
+        <div class="card">
+
+            <h2>☀️ Today's Weather Forecast - Nadi, Fiji</h2>
+
+            <div class="weather-icon">🌞</div>
+
+            <div class="weather-details">
+                <p><strong>Condition:</strong> Mostly Sunny</p>
+                <p><strong>High Temperature:</strong> 27°C (80°F)</p>
+                <p><strong>Low Temperature:</strong> 18°C (64°F)</p>
+                <p><strong>Chance of Rain:</strong> 2%</p>
+                <p><strong>Advice:</strong> Great weather for classes, travel and outdoor activities. Remember sunscreen and drink plenty of water.</p>
+            </div>
+
+        </div>
+
+        <footer>
+            Fiji Campus Bus & Weather Dashboard
+        </footer>
+
     </div>
 
-    <!-- Weather Forecast Section -->
-    <div class="card weather">
-        <h2>🌤 Today's Weather Forecast - Nadi</h2>
+    <script>
+        /*
+         -----------------------------------------------------
+         Function: calculateRides()
+         Purpose:
+         - Reads the student's budget
+         - Uses a fare rate of FJD 1.50 per ride
+         - Calculates how many rides can be afforded
+         -----------------------------------------------------
+        */
+        function calculateRides() {
 
-        <p><strong>Condition:</strong> Partly cloudy with a chance of light showers</p>
-        <p><strong>Temperature:</strong> Approximately 22°C - 24°C</p>
-        <p><strong>Wind:</strong> Light to moderate southeast winds</p>
-        <p><strong>Advice:</strong> Carry a light rain jacket and stay hydrated while travelling around campus.</p>
-    </div>
+            // Bus fare per ride
+            const farePerRide = 1.50;
 
-</div>
+            // Get value entered by user
+            const budget = parseFloat(
+                document.getElementById("budget").value
+            );
 
-<script>
-    /*
-     * Bus fare calculation function.
-     * Assumes one bus ride costs FJ$1.50.
-     */
-    function calculateRides() {
+            // Validate input
+            if (isNaN(budget) || budget < 0) {
+                document.getElementById("result").innerHTML =
+                    "⚠ Please enter a valid budget amount.";
+                return;
+            }
 
-    // Get value entered by the user
-    const budgetInput = document.getElementById("budget").value;
-    const budget = parseFloat(budgetInput);
+            // Calculate number of whole rides
+            const totalRides = Math.floor(budget / farePerRide);
 
-    const result = document.getElementById("result");
+            // Calculate remaining balance
+            const remainingMoney =
+                budget - (totalRides * farePerRide);
 
-    // Check for empty input or negative values
-    if (budgetInput.trim() === "" || isNaN(budget) || budget < 0) {
-        result.style.color = "red";
-        result.innerHTML = "Please enter a valid positive dollar amount.";
-        return;
-    }
-
-    // Cost per ride in Fijian Dollars
-    const farePerRide = 1.50;
-
-    // Calculate number of rides
-    const rides = Math.floor(budget / farePerRide);
-
-    // Calculate remaining balance
-    const remaining = (budget - (rides * farePerRide)).toFixed(2);
-
-    // Display result in normal color
-    result.style.color = "#023e8a";
-    result.innerHTML =
-        `With FJ$${budget.toFixed(2)}, you can afford
-         <strong>${rides}</strong> bus ride(s).
-         Remaining balance: <strong>FJ$${remaining}</strong>.`;
-}
-</script>
+            // Display result
+            document.getElementById("result").innerHTML =
+                `With FJD ${budget.toFixed(2)}, you can afford 
+                <strong>${totalRides}</strong> bus ride(s).
+                <br>
+                Remaining Balance: FJD ${remainingMoney.toFixed(2)}`;
+        }
+    </script>
 
 </body>
 </html>
